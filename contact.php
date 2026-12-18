@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $message = trim($_POST['message']);
 
     /*catches " " inputs, also just double checks and makes sure that all attribute has values*/
-    if ($full_name === "" || $phone === "" || $email === "" || $product === "" || $message === "") {
+    if ($full_name === "" || $phone === "" || $email === "" || $message === "") {
         $error = "Please properly fill in all required fields";
     }
     /*double checks if email is valid*/
