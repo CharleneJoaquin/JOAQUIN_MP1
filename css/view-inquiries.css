@@ -1,0 +1,43 @@
+.tableWrap {
+    overflow-x: auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0px 10px 30px 0px #00000014;
+}
+
+.inquiryTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    color: #000000;
+}
+
+.inquiryTable th,
+.inquiryTable td {
+    padding: 14px 16px 14px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.inquiryTable th {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6b6b6b;
+    background-color: #f5f5f5;
+}
+
+.inquiryTable td {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.inquiryTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.inquiryTable tbody tr:hover {
+    background-color: #fafafa;
+}

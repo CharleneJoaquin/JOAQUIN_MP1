@@ -203,3 +203,20 @@
     height: 100%;
     border: 0px;
 }
+
+/*error and success message*/
+.formMsg {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.formMsg.success {
+    background: #e6f6ea; 
+    color: #1e6b34; 
+}
+
+.formMsg.error {
+    background: #fdeaea;
+    color: #a12622;
+}

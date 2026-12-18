@@ -1,3 +1,32 @@
+<?php
+require __DIR__ . '/connect.php';
+$success = false;
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $full_name = trim($_POST['full_name']);
+    $phone = trim($_POST['phone']);
+    $email = trim($_POST['email']);
+    $product = $_POST['product'];
+    $message = trim($_POST['message']);
+
+    /*catches " " inputs, also just double checks and makes sure that all attribute has values*/
+    if ($full_name === "" || $phone === "" || $email === "" || $product === "" || $message === "") {
+        $error = "Please properly fill in all required fields";
+    }
+    /*double checks if email is valid*/
+    else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address :(";
+    } else {
+        $statement = $conn->prepare("INSERT INTO inquiries (full_name, phone, email, product, message) VALUES (?, ?, ?, ?, ?)");
+        $statement->bind_param("sssss", $full_name, $phone, $email, $product, $message);
+        $success = $statement->execute();
+        if (!$success) {
+            $error = "Please try again :(";
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 
 <html lang="en">
@@ -23,7 +52,7 @@
                 <a class="page" href="index.html">Home</a>
                 <a class="page" href="products.html">Products</a>
                 <a class="page" href="gallery.html">Gallery</a>
-                <a class="page active" href="contact-us.html">Contact Us</a>
+                <a class="page active" href="contact.php">Contact Us</a>
                 <a class="page" href="user-ratings.html">User Ratings</a>
             </nav>
         </header>
@@ -40,13 +69,15 @@
                 <div class="contactBox">
 
                     <!--sending an inquiry-->
-                    <!--temporary linked to personal formspree acc joaquincharleneanne@gmail.com instead of chromatix08@gmail.com for project purposes-->
-                    <form id="contactForm" action="https://formspree.io/f/mkjrpbvw" method="post">
+                    <form id="contactForm" action="contact.php" method="post">
                         <h3>Inquiry form</h3>
+                        <?php if ($success) echo '<p class="formMsg success">Thank you! Your inquiry is sent :)</p>'; ?>
+                        <!--gets error message from php code on top and diplays it-->
+                        <?php if ($error) echo '<p class="formMsg error">' . htmlspecialchars($error) . '</p>'; ?>
 
                         <div class="formInput">
                             <label for="contactName">Your Name</label>
-                            <input type="text" id="contactName" name="name" placeholder="Full Name" required>
+                            <input type="text" id="contactName" name="full_name" placeholder="Full Name" required>
                         </div>
 
                         <div class="formInput">
@@ -61,7 +92,7 @@
 
                         <div class="formInput">
                             <label for="product">Product</label>
-                            <select id="product" name="product">
+                            <select id="product" name="product" required>
                                 <option value="">Choose a product</option>
                                 <option>Deskplates and Nameplates</option>
                                 <option>PVC ID and ID Laces</option>
@@ -140,13 +171,13 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="products.html">Products</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="contact.php">Contact Us</a></li>
                     <li><a href="user-ratings.html">User Ratings</a></li>
                 </ul>
             </div>
 
             <div class="footerContact">
-                <h4><a href="contact-us.html">CONTACT US</a></h4>
+                <h4><a href="contact.php">CONTACT US</a></h4>
                 <p><a href="tel:+639258585622">+(63) 925 858 5622</a></p>
                 <p><a href="mailto:chromatix08@gmail.com">chromatix08@gmail.com</a></p>
                 <p><a href="https://www.facebook.com/ChromatixDigitalGraphic">facebook.com/ChromatixDigitalGraphic</a></p>
